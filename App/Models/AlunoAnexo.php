@@ -105,7 +105,7 @@ class AlunoAnexo
                 d.docu_tamanho AS tamanho,
                 d.docu_criado_em AS criado_em,
                 s.serv_nome
-            FROM aluno_documento d
+            FROM documento d
             LEFT JOIN servidor s ON d.serv_id = s.serv_id
             WHERE d.alun_id = :id
             ORDER BY d.docu_criado_em DESC, d.docu_id DESC
@@ -126,7 +126,7 @@ class AlunoAnexo
                 docu_arquivo AS arquivo,
                 docu_nome_original AS nome_original,
                 docu_mime AS mime
-            FROM aluno_documento
+            FROM documento
             WHERE docu_id = :id
             LIMIT 1
         ");
@@ -139,7 +139,7 @@ class AlunoAnexo
     public function inserirDocumento(array $d)
     {
         $this->db->query("
-            INSERT INTO aluno_documento (
+            INSERT INTO documento (
                 alun_id, docu_tipo, docu_titulo, docu_descricao, docu_data_documento,
                 docu_arquivo, docu_nome_original, docu_mime, docu_tamanho, serv_id
             ) VALUES (
@@ -164,7 +164,7 @@ class AlunoAnexo
     // Remove o registro (o Controller apaga o arquivo do disco).
     public function excluirDocumento($docId)
     {
-        $this->db->query("DELETE FROM aluno_documento WHERE docu_id = :id");
+        $this->db->query("DELETE FROM documento WHERE docu_id = :id");
         $this->db->bind(':id', (int) $docId);
 
         return $this->db->executa();
