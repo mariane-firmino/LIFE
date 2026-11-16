@@ -82,7 +82,7 @@ $stats = (isset($dados) && is_array($dados)) ? ($dados['stats'] ?? []) : [];
 $contadores = [
     ['valor' => 20, 'sufixo' => '+', 'rotulo' => 'páginas do formulário antigo substituídas por um cadastro único'],
     ['valor' => count($equipe), 'sufixo' => '', 'rotulo' => 'desenvolvedores na equipe'],
-    ['valor' => 4, 'sufixo' => '', 'rotulo' => 'recursos: cadastro, triagem, consulta e notificações'],
+    ['valor' => 5, 'sufixo' => '', 'rotulo' => 'principais recursos: cadastro, triagem, relatórios, consulta e notificações'],
 ];
 
 if (isset($stats['alunos'])) {
